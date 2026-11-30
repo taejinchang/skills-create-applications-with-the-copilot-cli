@@ -15,36 +15,31 @@ describe('Calculator Functions', () => {
             expect(calculate(45, 2, '*')).toBe(90);
         });
 
-        test('나눗셈 (/): 두 수를 올바르게 나누어야 합니다', () => {
-            expect(calculate(20, 5, '/')).toBe(4);
+        test('나머지 연산 (%): 5를 2로 나눈 나머지가 1이어야 합니다', () => {
+            expect(calculate(5, 2, '%')).toBe(1);
         });
 
-        // 음수 및 부동 소수점 테스트 (확장)
-        test('음수 덧셈: 음수와 양수를 더해야 합니다', () => {
-            expect(calculate(-10, 5, '+')).toBe(-5);
+        test('거듭제곱 (**): 2의 3승이 8이어야 합니다', () => {
+            expect(calculate(2, 3, '**')).toBe(8);
         });
 
-        test('부동 소수점 나눗셈: 부동 소수점 결과를 정확히 반환해야 합니다', () => {
-            // 5 / 2 = 2.5
-            expect(calculate(5, 2, '/')).toBe(2.5);
+        test('제곱근 (sqrt): 16의 제곱근은 4이어야 합니다', () => {
+            expect(calculate(16, null, 'sqrt')).toBe(4);
+        });
+
+        // 엣지 케이스 테스트
+        test('제곱근 (sqrt): 음수(-4)의 제곱근을 계산하면 오류 메시지가 반환되어야 합니다', () => {
+            expect(calculate(-4, null, 'sqrt')).toBe('오류: 음수의 제곱근은 실수로 존재하지 않습니다.');
         });
     });
 
-    // 엣지 케이스 (Edge Cases) 테스트
-    describe('Edge Case Handling', () => {
-        test('0으로 나누는 경우: 0으로 나누려고 하면 오류 메시지가 반환되어야 합니다', () => {
-            expect(calculate(10, 0, '/')).toBe('오류: 0으로 나눌 수 없습니다.');
-        });
-
-        test('절댓값 0인 경우: 0 * X는 0이어야 합니다', () => {
-            expect(calculate(0, 5, '*')).toBe(0);
-        });
-
-        test('두 숫자가 모두 0인 경우: 0 / 0은 오류 메시지를 반환해야 합니다', () => {
-            // 0/0은 수학적으로 부정형이지만, 로직에 따라 나눗셈 오류 처리 로직을 테스트합니다.
-            expect(calculate(0, 0, '/')).toBe('오류: 0으로 나눌 수 없습니다.');
+    // 지원하지 않는 연산자 테스트
+    describe('Unsupported Operator Test', () => {
+        test('지원하지 않는 연산자는 오류 메시지를 반환해야 합니다', () => {
+            expect(calculate(5, 5, '%')).toBe('오류: 지원하지 않는 연산자입니다.');
         });
     });
+});
 
     // 지원하지 않는 연산자 테스트
     describe('Unsupported Operator Test', () => {

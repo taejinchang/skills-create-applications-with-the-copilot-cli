@@ -31,11 +31,26 @@ function division(num1, num2) {
     return num1 / num2; // 나눗셈 연산 수행
 }
 
+function modulo(num1, num2) {
+    return num1 % num2; // 나머지 연산 수행
+}
+
+function power(base, exponent) {
+    return Math.pow(base, exponent); // 거듭제곱 연산 수행
+}
+
+function squareRoot(n) {
+    if (n < 0) {
+        return "오류: 음수의 제곱근은 실수로 존재하지 않습니다."; // 음수 입력 시 오류 처리
+    }
+    return Math.sqrt(n); // 제곱근 연산 수행
+}
+
 /**
  * 두 숫자에 대해 지정된 연산을 수행하는 함수
  * @param {number} num1 첫 번째 숫자
  * @param {number} num2 두 번째 숫자
- * @param {string} operator 연산자 (+, -, *, /)
+ * @param {string} operator 연산자 (+, -, *, /, %, **, sqrt)
  * @returns {number|string} 계산 결과 또는 오류 메시지
  */
 function calculate(num1, num2, operator) {
@@ -48,6 +63,12 @@ function calculate(num1, num2, operator) {
             return multiplication(num1, num2);
         case '/':
             return division(num1, num2);
+        case '%': // 나머지 연산
+            return modulo(num1, num2);
+        case '**': // 거듭제곱
+            return power(num1, num2);
+        case 'sqrt': // 제곱근 (num2는 무시됨)
+            return squareRoot(num1);
         default:
             return "오류: 지원하지 않는 연산자입니다.";
     }
@@ -58,7 +79,7 @@ function calculate(num1, num2, operator) {
  */
 function startCalculator() {
     console.log("=== Node.js CLI 계산기 ===");
-    console.log("지원되는 연산: +, -, *, /");
+    console.log("지원되는 연산: +, -, *, /, %, **, sqrt");
     console.log("종료하려면 'exit'를 입력하세요.");
 
     rl.question('첫 번째 숫자를 입력하세요: ', (input1) => {
