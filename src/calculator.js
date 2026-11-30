@@ -12,6 +12,25 @@ const rl = readline.createInterface({
     output: process.stdout
 });
 
+function addition(num1, num2) {
+    return num1 + num2; // 덧셈 연산 수행
+}
+
+function subtraction(num1, num2) {
+    return num1 - num2; // 뺄셈 연산 수행
+}
+
+function multiplication(num1, num2) {
+    return num1 * num2; // 곱셈 연산 수행
+}
+
+function division(num1, num2) {
+    if (num2 === 0) {
+        return "오류: 0으로 나눌 수 없습니다."; // 나눗셈 시 0으로 나누는 경우 처리
+    }
+    return num1 / num2; // 나눗셈 연산 수행
+}
+
 /**
  * 두 숫자에 대해 지정된 연산을 수행하는 함수
  * @param {number} num1 첫 번째 숫자
@@ -22,16 +41,13 @@ const rl = readline.createInterface({
 function calculate(num1, num2, operator) {
     switch (operator) {
         case '+':
-            return num1 + num2; // 덧셈 연산 수행
+            return addition(num1, num2);
         case '-':
-            return num1 - num2; // 뺄셈 연산 수행
+            return subtraction(num1, num2);
         case '*':
-            return num1 * num2; // 곱셈 연산 수행
+            return multiplication(num1, num2);
         case '/':
-            if (num2 === 0) {
-                return "오류: 0으로 나눌 수 없습니다."; // 나눗셈 시 0으로 나누는 경우 처리
-            }
-            return num1 / num2; // 나눗셈 연산 수행
+            return division(num1, num2);
         default:
             return "오류: 지원하지 않는 연산자입니다.";
     }
